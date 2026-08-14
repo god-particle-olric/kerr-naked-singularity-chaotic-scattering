@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerr Çıplak Tekillik Saçılma Kaşifi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0e1a;
+    --surface: #12172c;
+    --surface-2: #171d38;
+    --line: #262c4a;
+    --gold: #e8b75d;
+    --violet: #8b7cf0;
+    --text: #e9e7f2;
+    --muted: #8892b0;
+    --danger: #e0685f;
+  }
+  :root[data-theme="light"]{
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --surface-2: #eeebe1;
+    --line: #ddd8c8;
+    --gold: #b9791a;
+    --violet: #6a5acd;
+    --text: #211f1a;
+    --muted: #736c5c;
+    --danger: #c1453b;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; background: var(--bg); color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
+  }
+  .topbar{
+    max-width: 1180px; margin: 0 auto; padding: 20px 28px 0;
+    display:flex; justify-content:flex-end; gap:8px;
+  }
+  .toggle-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--text);
+    font-family:'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing:.04em;
+    padding: 7px 12px; border-radius: 20px; cursor:pointer; transition: all .15s ease;
+  }
+  .toggle-btn:hover{ border-color: var(--gold); color: var(--gold); }
+  .toggle-btn .ico{ font-size: 13px; line-height:1; }
+  body{
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(139,124,240,0.12), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(232,183,93,0.08), transparent 55%);
+  }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 48px 28px 80px; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:16px; height:1px; background: var(--gold); display:inline-block; }
+
+  h1{
+    font-family:'Newsreader', serif; font-weight: 500; font-size: 40px;
+    line-height:1.15; margin: 0 0 12px; letter-spacing: -0.01em;
+    max-width: 780px;
+  }
+  h1 em{ font-style: italic; color: var(--gold); font-weight: 500; }
+
+  .lede{
+    color: var(--muted); font-size: 15px; line-height:1.6; max-width: 620px; margin: 0 0 40px;
+  }
+  .lede a{ color: var(--violet); }
+
+  .grid{
+    display:grid; grid-template-columns: 300px 1fr; gap: 22px;
+  }
+  @media (max-width: 860px){ .grid{ grid-template-columns: 1fr; } }
+
+  .panel{
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px;
+  }
+
+  .panel h2{
+    font-family:'JetBrains Mono', monospace; font-size: 11px; letter-spacing:0.1em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 20px; font-weight: 500;
+  }
+
+  .control{ margin-bottom: 22px; }
+  .control:last-child{ margin-bottom: 0; }
+  .control-label{
+    display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+  }
+  .control-label span:first-child{ font-size: 13px; color: var(--text); }
+  .control-label span:last-child{
+    font-family:'JetBrains Mono', monospace; font-size: 13px; color: var(--gold); font-weight:500;
+  }
+  input[type=range]{
+    -webkit-appearance: none; width: 100%; height: 3px; border-radius: 2px;
+    background: var(--line); outline: none; margin: 0;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
+    background: var(--gold); cursor: pointer; border: 2px solid #0b0e1a;
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  input[type=range]::-moz-range-thumb{
+    width: 13px; height: 13px; border-radius: 50%; background: var(--gold);
+    cursor: pointer; border: 2px solid #0b0e1a;
+  }
+  .control-hint{ font-size: 11px; color: var(--muted); margin-top: 6px; line-height:1.5; }
+
+  .divider{ height:1px; background: var(--line); margin: 22px 0; }
+
+  .btn{
+    width:100%; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--text); font-family:'Inter'; font-size: 13px;
+    font-weight: 500; cursor: pointer; transition: all .15s ease;
+  }
+  .btn:hover{ border-color: var(--gold); color: var(--gold); }
+  .btn.primary{
+    background: linear-gradient(135deg, #e8b75d, #d99b3f); color: #14110a; border: none;
+  }
+  .btn.primary:hover{ filter: brightness(1.08); color:#14110a; }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .stage{
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px; display:flex; flex-direction:column; gap: 20px;
+  }
+
+  .readouts{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .readout{
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .readout .rlabel{
+    font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--muted); margin-bottom:6px;
+  }
+  .readout .rvalue{
+    font-family:'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text);
+  }
+  .readout .rvalue.gold{ color: var(--gold); }
+  .readout .rvalue.violet{ color: var(--violet); }
+  .readout .rvalue.danger{ color: var(--danger); font-size:15px; }
+
+  .orbit-box{ position: relative; border-radius: 10px; overflow:hidden; background: #070912; border: 1px solid var(--line); }
+  .orbit-box svg{ display:block; width:100%; height:auto; }
+
+  .legend{ display:flex; gap:18px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+
+  .section-title{
+    font-family:'Newsreader', serif; font-size: 22px; font-weight:500; margin: 56px 0 6px;
+  }
+  .section-sub{ color: var(--muted); font-size: 13.5px; margin: 0 0 20px; max-width: 640px; line-height:1.55; }
+
+  .map-grid{ display:grid; grid-template-columns: 1fr 260px; gap: 22px; }
+  @media (max-width: 860px){ .map-grid{ grid-template-columns: 1fr; } }
+
+  .map-canvas-box{
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+  }
+  .map-canvas-wrap{ position:relative; }
+  canvas{ display:block; width:100%; height:auto; border-radius: 8px; cursor: crosshair; }
+  .axis-label{ font-family:'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+  .axis-row{ display:flex; justify-content:space-between; margin-top:8px; }
+  .axis-col{ display:flex; flex-direction:column; align-items:center; margin-top:-4px; }
+
+  .map-side{ display:flex; flex-direction:column; gap: 16px; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label{ font-size: 12px; color: var(--muted); }
+  .field .val{ font-family:'JetBrains Mono', monospace; font-size:15px; color: var(--gold); }
+
+  .status{
+    font-family:'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted);
+    min-height: 16px;
+  }
+
+  .footer-note{
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 720px;
+  }
+  .footer-note code{
+    font-family:'JetBrains Mono', monospace; background: var(--surface-2);
+    padding: 1px 6px; border-radius: 4px; color: var(--gold); font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="toggle-btn" id="langToggle"><span class="ico">🌐</span><span id="langToggleLabel">EN</span></button>
+  <button class="toggle-btn" id="themeToggle"><span class="ico" id="themeIcon">☾</span><span id="themeToggleLabel" data-i18n="themeDark">Koyu</span></button>
+</div>
+<div class="wrap">
+
+  <div class="eyebrow" data-i18n="eyebrow">Kerr Naked Singularity &middot; Gr Sandbox</div>
+  <h1 data-i18n-html="title">Çıplak Kerr tekilliği etrafında <em>saçılan</em> parçacığın yolunu izle.</h1>
+  <p class="lede" data-i18n="lede">
+    Enerji (E), açısal momentum (L) ve dönme parametresini (a) ayarla; parçacığın
+    tekilliğe yaklaşıp geri saçılan yörüngesini ve saçılma açısı χ'yi anlık olarak gör.
+    Aşağıdaki haritada, χ'nin parametre uzayında nasıl kaotik hale geldiğini keşfet.
+  </p>
+
+  <div class="grid">
+    <div class="panel">
+      <h2 data-i18n="paramsHeading">Parametreler</h2>
+
+      <div class="control">
+        <div class="control-label"><span data-i18n="labelA">Dönme parametresi, a</span><span id="aVal">1.005</span></div>
+        <input type="range" id="aSlider" min="1.001" max="2.2" step="0.001" value="1.005">
+        <div class="control-hint" data-i18n="hintA">a &gt; 1 (birimler M=1): olay ufku yok, tekillik çıplak.</div>
+      </div>
+
+      <div class="control">
+        <div class="control-label"><span data-i18n="labelE">Enerji, E</span><span id="eVal">1.000</span></div>
+        <input type="range" id="eSlider" min="1.000" max="2.0" step="0.001" value="1.000">
+        <div class="control-hint" data-i18n="hintE">E ≥ 1: parçacık sonsuzdan gelebilir.</div>
+      </div>
+
+      <div class="control">
+        <div class="control-label"><span data-i18n="labelL">Açısal momentum, L</span><span id="lVal">0.900</span></div>
+        <input type="range" id="lSlider" min="0.05" max="4.0" step="0.001" value="0.900">
+        <div class="control-hint" data-i18n="hintL">Kritik L'ye yaklaştıkça yörünge tekillik etrafında sarmallanır (zoom-whirl).</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="btn" id="critBtn" data-i18n="critBtn">Bu a için kritik L'yi bul</button>
+      <div class="status" id="critStatus" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="stage">
+      <div class="readouts">
+        <div class="readout">
+          <div class="rlabel" data-i18n="readoutTurn">Dönüş noktası r</div>
+          <div class="rvalue" id="rTurnOut">—</div>
+        </div>
+        <div class="readout">
+          <div class="rlabel" data-i18n="readoutChi">Saçılma açısı χ</div>
+          <div class="rvalue gold" id="chiOut">—</div>
+        </div>
+        <div class="readout">
+          <div class="rlabel" data-i18n="readoutFate">Sonuç</div>
+          <div class="rvalue violet" id="fateOut">—</div>
+        </div>
+      </div>
+
+      <div class="orbit-box">
+        <svg id="orbitSvg" viewBox="0 0 640 460"></svg>
+      </div>
+
+      <div class="legend">
+        <span><span class="dot" style="background:#e8b75d"></span><span data-i18n="legendSingularity">çıplak tekillik</span></span>
+        <span><span class="dot" style="background:#8b7cf0"></span><span data-i18n="legendIn">gelen yörünge (ingoing)</span></span>
+        <span><span class="dot" style="background:#e0685f"></span><span data-i18n="legendOut">çıkan yörünge (outgoing)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" data-i18n="mapTitle">Parametre uzayı haritası</div>
+  <p class="section-sub" data-i18n="mapSub">
+    Sabit a için, E–L düzleminde saçılma açısını tara. Haritadaki herhangi bir noktaya
+    tıkla — yukarıdaki yörünge o (E, L) çiftine göre yeniden çizilir.
+  </p>
+
+  <div class="map-grid">
+    <div class="map-canvas-box">
+      <div class="map-canvas-wrap">
+        <canvas id="mapCanvas" width="640" height="480"></canvas>
+      </div>
+      <div class="axis-row">
+        <span class="axis-label" id="lMinLabel">L min</span>
+        <span class="axis-label" id="lMaxLabel">L max</span>
+      </div>
+    </div>
+
+    <div class="map-side">
+      <div class="field">
+        <label data-i18n="resLabel">Çözünürlük</label>
+        <select id="resSelect" class="btn" style="text-align:left;">
+          <option value="18" data-i18n="res18">18 × 18 (hızlı)</option>
+          <option value="28" selected data-i18n="res28">28 × 28</option>
+          <option value="40" data-i18n="res40">40 × 40 (yavaş)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-i18n="eRangeLabel">E aralığı</label>
+        <div class="val" id="eRangeVal">1.00 – 2.00</div>
+      </div>
+      <div class="field">
+        <label data-i18n="lRangeLabel">L aralığı (a'ya göre otomatik)</label>
+        <div class="val" id="lRangeVal">—</div>
+      </div>
+      <button class="btn primary" id="scanBtn" data-i18n="scanBtn">Haritayı hesapla</button>
+      <div class="status" id="scanStatus"></div>
+    </div>
+  </div>
+
+  <div class="footer-note" data-i18n-html="footerNote">
+    Bu araç, projenin doğrulanmış Python pipeline'ının (<code>src/geodesics.py</code>,
+    <code>src/scan.py</code>) tarayıcıda hızlı çalışan, sadeleştirilmiş bir görsel yoldaşıdır.
+    Kesin bilimsel sonuçlar için Python paketindeki testlere ve <code>results/</code>
+    klasöründeki haritalara bakın.
+  </div>
+
+</div>
+
+<script>
+// ---------- i18n ----------
+const translations = {
+  tr: {
+    eyebrow: "Kerr Naked Singularity · Gr Sandbox",
+    title: "Çıplak Kerr tekilliği etrafında <em>saçılan</em> parçacığın yolunu izle.",
+    lede: "Enerji (E), açısal momentum (L) ve dönme parametresini (a) ayarla; parçacığın tekilliğe yaklaşıp geri saçılan yörüngesini ve saçılma açısı χ'yi anlık olarak gör. Aşağıdaki haritada, χ'nin parametre uzayında nasıl kaotik hale geldiğini keşfet.",
+    paramsHeading: "Parametreler",
+    labelA: "Dönme parametresi, a",
+    hintA: "a &gt; 1 (birimler M=1): olay ufku yok, tekillik çıplak.",
+    labelE: "Enerji, E",
+    hintE: "E ≥ 1: parçacık sonsuzdan gelebilir.",
+    labelL: "Açısal momentum, L",
+    hintL: "Kritik L'ye yaklaştıkça yörünge tekillik etrafında sarmallanır (zoom-whirl).",
+    critBtn: "Bu a için kritik L'yi bul",
+    readoutTurn: "Dönüş noktası r",
+    readoutChi: "Saçılma açısı χ",
+    readoutFate: "Sonuç",
+    legendSingularity: "çıplak tekillik",
+    legendIn: "gelen yörünge (ingoing)",
+    legendOut: "çıkan yörünge (outgoing)",
+    mapTitle: "Parametre uzayı haritası",
+    mapSub: "Sabit a için, E–L düzleminde saçılma açısını tara. Haritadaki herhangi bir noktaya tıkla — yukarıdaki yörünge o (E, L) çiftine göre yeniden çizilir.",
+    resLabel: "Çözünürlük",
+    res18: "18 × 18 (hızlı)",
+    res28: "28 × 28",
+    res40: "40 × 40 (yavaş)",
+    eRangeLabel: "E aralığı",
+    lRangeLabel: "L aralığı (a'ya göre otomatik)",
+    scanBtn: "Haritayı hesapla",
+    footerNote: "Bu araç, projenin doğrulanmış Python pipeline'ının (<code>src/geodesics.py</code>, <code>src/scan.py</code>) tarayıcıda hızlı çalışan, sadeleştirilmiş bir görsel yoldaşıdır. Kesin bilimsel sonuçlar için Python paketindeki testlere ve <code>results/</code> klasöründeki haritalara bakın.",
+    themeDark: "Koyu", themeLight: "Açık",
+    fateFalls: "Tekilliğe düşüyor", fateScattered: "Saçıldı",
+    orbitFallMsg: "Dönüş noktası yok — parçacık tekilliğe düşüyor",
+    critStatus: (xc,lc) => `x_c ≈ ${xc}, L_c ≈ ${lc} (kapalı-form, retrograde iç dal)`,
+    scanning: (p) => `Hesaplanıyor... ${p}%`,
+    scanDone: (n,a) => `Tamamlandı — ${n}×${n} nokta, a=${a}. Bir noktaya tıkla.`
+  },
+  en: {
+    eyebrow: "Kerr Naked Singularity · GR Sandbox",
+    title: "Trace a particle <em>scattering</em> around a naked Kerr singularity.",
+    lede: "Adjust energy (E), angular momentum (L), and the spin parameter (a) to watch the particle's trajectory as it approaches the singularity and scatters back out, with the scattering angle χ updating live. Explore the map below to see where χ becomes chaotic across parameter space.",
+    paramsHeading: "Parameters",
+    labelA: "Spin parameter, a",
+    hintA: "a &gt; 1 (units M=1): no event horizon, the singularity is naked.",
+    labelE: "Energy, E",
+    hintE: "E ≥ 1: the particle can arrive from infinity.",
+    labelL: "Angular momentum, L",
+    hintL: "Near the critical L, the orbit whirls around the singularity (zoom-whirl).",
+    critBtn: "Find critical L for this a",
+    readoutTurn: "Turning point r",
+    readoutChi: "Scattering angle χ",
+    readoutFate: "Outcome",
+    legendSingularity: "naked singularity",
+    legendIn: "ingoing trajectory",
+    legendOut: "outgoing trajectory",
+    mapTitle: "Parameter space map",
+    mapSub: "For a fixed a, scan the scattering angle across the E–L plane. Click any point on the map — the orbit above redraws for that (E, L) pair.",
+    resLabel: "Resolution",
+    res18: "18 × 18 (fast)",
+    res28: "28 × 28",
+    res40: "40 × 40 (slow)",
+    eRangeLabel: "E range",
+    lRangeLabel: "L range (auto, from a)",
+    scanBtn: "Compute map",
+    footerNote: "This tool is a simplified, browser-fast visual companion to the project's validated Python pipeline (<code>src/geodesics.py</code>, <code>src/scan.py</code>). For authoritative scientific results, see the tests and maps in <code>results/</code>.",
+    themeDark: "Dark", themeLight: "Light",
+    fateFalls: "Falls into singularity", fateScattered: "Scattered",
+    orbitFallMsg: "No turning point — the particle falls into the singularity",
+    critStatus: (xc,lc) => `x_c ≈ ${xc}, L_c ≈ ${lc} (closed-form, retrograde inner branch)`,
+    scanning: (p) => `Computing... ${p}%`,
+    scanDone: (n,a) => `Done — ${n}×${n} points, a=${a}. Click a point.`
+  }
+};
+let currentLang = 'tr';
+
+function applyLanguage(lang){
+  currentLang = lang;
+  const dict = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.getElementById('langToggleLabel').textContent = lang === 'tr' ? 'EN' : 'TR';
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('themeToggleLabel').textContent =
+    document.documentElement.getAttribute('data-theme') === 'light' ? dict.themeLight : dict.themeDark;
+  refreshDynamicText();
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  applyLanguage(currentLang === 'tr' ? 'en' : 'tr');
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const html = document.documentElement;
+  const isLight = html.getAttribute('data-theme') === 'light';
+  html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  document.getElementById('themeIcon').textContent = isLight ? '☾' : '☀';
+  document.getElementById('themeToggleLabel').textContent =
+    isLight ? translations[currentLang].themeDark : translations[currentLang].themeLight;
+});
+
+function refreshDynamicText(){
+  // re-render whatever the current computed state says, in the active language
+  if (window._lastResult) renderResult(window._lastResult);
+}
+
+function R(r, a, E, L){
+  const term1 = E*E - 1;
+  const term2 = 2/r;
+  const term3 = (L*L - a*a*(E*E-1)) / (r*r);
+  const term4 = 2*(L-a*E)*(L-a*E) / (r*r*r);
+  return term1 + term2 - term3 + term4;
+}
+function Uphi(r, a, E, L){
+  const delta = r*r + a*a - 2*r;
+  const T = E*(r*r+a*a) - L*a;
+  return (1/(r*r)) * ((L - a*E) + (a*T)/delta);
+}
+
+function findTurningPoint(a, E, L, r0){
+  
+  const steps = 4000;
+  let prevR = r0, prevVal = R(prevR, a, E, L);
+  const rMin = 1e-3;
+  for(let i=1;i<=steps;i++){
+    const r = r0 - (r0-rMin) * (i/steps);
+    const val = R(r, a, E, L);
+    if (prevVal > 0 && val < 0){
+      // bisect between r and prevR
+      let lo = r, hi = prevR;
+      for(let k=0;k<60;k++){
+        const mid = (lo+hi)/2;
+        const vm = R(mid,a,E,L);
+        if (vm > 0) lo = mid; else hi = mid;
+      }
+      return (lo+hi)/2;
+    }
+    prevR = r; prevVal = val;
+  }
+  return null; // falls into singularity
+}
+
+function integrateBranch(a, E, L, r0, phi0, sign, rTarget, maxSteps){
+  
+  let r = r0, phi = phi0, tau = 0;
+  const pts = [[r, phi]];
+  for(let i=0;i<maxSteps;i++){
+    const Rval = Math.max(R(r,a,E,L), 0);
+    const speed = Math.sqrt(Rval);
+    if (speed < 1e-9 && sign < 0) break; 
+    let h = Math.min(0.03, Math.max(0.0006, 0.015*r));
+    const f = (rr, pp) => {
+      const Rv = Math.max(R(rr,a,E,L),0);
+      const dr = sign*Math.sqrt(Rv);
+      const dphi = Uphi(rr,a,E,L);
+      return [dr, dphi];
+    };
+    const k1 = f(r, phi);
+    const k2 = f(r + h/2*k1[0], phi + h/2*k1[1]);
+    const k3 = f(r + h/2*k2[0], phi + h/2*k2[1]);
+    const k4 = f(r + h*k3[0], phi + h*k3[1]);
+    r = r + (h/6)*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);
+    phi = phi + (h/6)*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+    tau += h;
+    pts.push([r, phi]);
+
+    if (sign < 0 && r <= rTarget) break;
+    if (sign > 0 && r >= rTarget) break;
+    if (r < 1e-4) break;
+  }
+  return { pts, rFinal: r, phiFinal: phi };
+}
+
+function computeScattering(a, E, L){
+  const r0 = 8.0;
+  const rTurn = findTurningPoint(a, E, L, r0);
+  if (rTurn === null){
+    return { fallsIn: true };
+  }
+  const ing = integrateBranch(a, E, L, r0, 0, -1, rTurn, 6000);
+  const eps = 1e-5;
+  const out = integrateBranch(a, E, L, rTurn+eps, ing.phiFinal, +1, r0, 6000);
+  const chi = (out.phiFinal - 0) - Math.PI;
+  return { fallsIn:false, rTurn, chi, ing, out };
+}
+
+
+const aSlider = document.getElementById('aSlider');
+const eSlider = document.getElementById('eSlider');
+const lSlider = document.getElementById('lSlider');
+const aVal = document.getElementById('aVal');
+const eVal = document.getElementById('eVal');
+const lVal = document.getElementById('lVal');
+const rTurnOut = document.getElementById('rTurnOut');
+const chiOut = document.getElementById('chiOut');
+const fateOut = document.getElementById('fateOut');
+const svg = document.getElementById('orbitSvg');
+const critBtn = document.getElementById('critBtn');
+const critStatus = document.getElementById('critStatus');
+
+function drawOrbit(a, E, L, result){
+  const W = 640, H = 460, cx = W/2, cy = H/2;
+  let content = '';
+  content += `<circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="#1c2242" stroke-width="1"/>`;
+  content += `<circle cx="${cx}" cy="${cy}" r="140" fill="none" stroke="#1c2242" stroke-width="1"/>`;
+  content += `<circle cx="${cx}" cy="${cy}" r="210" fill="none" stroke="#1c2242" stroke-width="1"/>`;
+
+  if (result.fallsIn){
+    content += `<circle cx="${cx}" cy="${cy}" r="7" fill="#e0685f"/>`;
+    content += `<text x="${cx}" y="${cy+34}" text-anchor="middle" fill="#8892b0" font-family="Inter" font-size="12">${translations[currentLang].orbitFallMsg}</text>`;
+    svg.innerHTML = content;
+    return;
+  }
+
+  const allR = result.ing.pts.map(p=>p[0]).concat(result.out.pts.map(p=>p[0]));
+  const rMax = Math.max(...allR, 1);
+  const scale = 200 / rMax;
+
+  const toXY = ([r, phi]) => {
+    const x = cx + r*scale*Math.cos(phi);
+    const y = cy + r*scale*Math.sin(phi);
+    return [x,y];
+  };
+
+  const pathStr = (pts) => pts.map((p,i)=>{
+    const [x,y] = toXY(p);
+    return (i===0?'M':'L') + x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+
+  content += `<path d="${pathStr(result.ing.pts)}" fill="none" stroke="#8b7cf0" stroke-width="2" opacity="0.9"/>`;
+  content += `<path d="${pathStr(result.out.pts)}" fill="none" stroke="#e0685f" stroke-width="2" opacity="0.9"/>`;
+
+  // glow at singularity
+  content += `<circle cx="${cx}" cy="${cy}" r="16" fill="url(#glow)"/>`;
+  content += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#e8b75d"/>`;
+
+  // start/end markers
+  const [sx,sy] = toXY(result.ing.pts[0]);
+  const [ex,ey] = toXY(result.out.pts[result.out.pts.length-1]);
+  content += `<circle cx="${sx}" cy="${sy}" r="4" fill="#8b7cf0"/>`;
+  content += `<circle cx="${ex}" cy="${ey}" r="4" fill="#e0685f"/>`;
+
+  svg.innerHTML = `<defs><radialGradient id="glow"><stop offset="0%" stop-color="#e8b75d" stop-opacity="0.55"/><stop offset="100%" stop-color="#e8b75d" stop-opacity="0"/></radialGradient></defs>` + content;
+}
+
+function renderResult(state){
+  const { a, E, L, result } = state;
+  if (result.fallsIn){
+    rTurnOut.textContent = '—';
+    chiOut.textContent = '—';
+    fateOut.textContent = translations[currentLang].fateFalls;
+    fateOut.className = 'rvalue danger';
+  } else {
+    rTurnOut.textContent = result.rTurn.toFixed(4);
+    chiOut.textContent = result.chi.toFixed(3);
+    fateOut.textContent = translations[currentLang].fateScattered;
+    fateOut.className = 'rvalue violet';
+  }
+  drawOrbit(a,E,L,result);
+}
+
+function update(){
+  const a = parseFloat(aSlider.value);
+  const E = parseFloat(eSlider.value);
+  const L = parseFloat(lSlider.value);
+  aVal.textContent = a.toFixed(3);
+  eVal.textContent = E.toFixed(3);
+  lVal.textContent = L.toFixed(3);
+
+  const result = computeScattering(a, E, L);
+  window._lastResult = { a, E, L, result };
+  renderResult(window._lastResult);
+  updateLRangeLabel();
+}
+
+[aSlider, eSlider, lSlider].forEach(s => s.addEventListener('input', update));
+
+
+function criticalLRetrogradeInner(alpha){
+  const s = Math.sqrt(1+alpha);
+  const x_c = 2 + alpha - 2*s;
+  const L_c = -2 + 2*s;
+  return { x_c, L_c: Math.abs(L_c) }; // fiziksel açıdan we use |L_c| convention matching project's a=1.005 örnek olarak yani
+}
+
+critBtn.addEventListener('click', () => {
+  const a = parseFloat(aSlider.value);
+  const { x_c, L_c } = criticalLRetrogradeInner(a);
+  lSlider.value = Math.min(parseFloat(lSlider.max), Math.max(parseFloat(lSlider.min), L_c)).toFixed(3);
+  critStatus.textContent = translations[currentLang].critStatus(x_c.toFixed(4), L_c.toFixed(4));
+  update();
+});
+
+function updateLRangeLabel(){
+  const a = parseFloat(aSlider.value);
+  const { L_c } = criticalLRetrogradeInner(a);
+  const lo = Math.max(0.05, L_c*0.55);
+  const hi = L_c*3.2;
+  document.getElementById('lRangeVal').textContent = `${lo.toFixed(2)} – ${hi.toFixed(2)}`;
+  return [lo, hi];
+}
+
+const mapCanvas = document.getElementById('mapCanvas');
+const ctx = mapCanvas.getContext('2d');
+const scanBtn = document.getElementById('scanBtn');
+const scanStatus = document.getElementById('scanStatus');
+const resSelect = document.getElementById('resSelect');
+
+let lastMapMeta = null;
+
+function colorForChi(chi, fallsIn, minChi, maxChi){
+  if (fallsIn) return [10,12,22];
+  const t = Math.max(0, Math.min(1, (chi-minChi)/(maxChi-minChi+1e-9)));
+  const stops = [
+    [68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]
+  ];
+  const pos = t*(stops.length-1);
+  const i0 = Math.floor(pos), i1 = Math.min(stops.length-1, i0+1);
+  const f = pos - i0;
+  const c0 = stops[i0], c1 = stops[i1];
+  return [
+    Math.round(c0[0]+(c1[0]-c0[0])*f),
+    Math.round(c0[1]+(c1[1]-c0[1])*f),
+    Math.round(c0[2]+(c1[2]-c0[2])*f)
+  ];
+}
+
+async function runScan(){
+  scanBtn.disabled = true;
+  const a = parseFloat(aSlider.value);
+  const N = parseInt(resSelect.value);
+  const eMin = 1.0, eMax = 2.0;
+  const [lMin, lMax] = updateLRangeLabel();
+  document.getElementById('eRangeVal').textContent = `${eMin.toFixed(2)} – ${eMax.toFixed(2)}`;
+  document.getElementById('lMinLabel').textContent = `L = ${lMin.toFixed(2)}`;
+  document.getElementById('lMaxLabel').textContent = `L = ${lMax.toFixed(2)}`;
+
+  const grid = [];
+  let minChi = Infinity, maxChi = -Infinity;
+  let count = 0;
+  const total = N*N;
+
+  for(let i=0;i<N;i++){
+    const row = [];
+    const L = lMin + (lMax-lMin)*(i/(N-1));
+    for(let j=0;j<N;j++){
+      const E = eMin + (eMax-eMin)*(j/(N-1));
+      const res = computeScattering(a, E, L);
+      if (!res.fallsIn){
+        minChi = Math.min(minChi, res.chi);
+        maxChi = Math.max(maxChi, res.chi);
+      }
+      row.push(res.fallsIn ? null : res.chi);
+      count++;
+    }
+    grid.push(row);
+    if (i % 3 === 0){
+      scanStatus.textContent = translations[currentLang].scanning(Math.round(100*count/total));
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+
+  const cw = mapCanvas.width, ch = mapCanvas.height;
+  const cellW = cw/N, cellH = ch/N;
+  for(let i=0;i<N;i++){
+    for(let j=0;j<N;j++){
+      const val = grid[i][j];
+      const [r,g,b] = colorForChi(val, val===null, minChi, maxChi);
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(j*cellW, ch - (i+1)*cellH, cellW+0.6, cellH+0.6);
+    }
+  }
+
+  lastMapMeta = { N, eMin, eMax, lMin, lMax, a };
+  scanStatus.textContent = translations[currentLang].scanDone(N, a.toFixed(3));
+  scanBtn.disabled = false;
+}
+
+mapCanvas.addEventListener('click', (ev) => {
+  if (!lastMapMeta) return;
+  const rect = mapCanvas.getBoundingClientRect();
+  const x = (ev.clientX - rect.left) / rect.width * mapCanvas.width;
+  const y = (ev.clientY - rect.top) / rect.height * mapCanvas.height;
+  const { eMin, eMax, lMin, lMax } = lastMapMeta;
+  const E = eMin + (eMax-eMin) * (x/mapCanvas.width);
+  const L = lMin + (lMax-lMin) * (1 - y/mapCanvas.height);
+  eSlider.value = Math.min(eMax, Math.max(eMin, E)).toFixed(3);
+  lSlider.value = Math.min(lSlider.max, Math.max(lSlider.min, L)).toFixed(3);
+  update();
+});
+
+scanBtn.addEventListener('click', runScan);
+
+// init
+applyLanguage('tr');
+updateLRangeLabel();
+update();
+</script>
+</body>
+</html>
